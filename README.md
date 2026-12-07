@@ -26,7 +26,7 @@ Vercel serves the static client site; Render runs the continuous paper monitor a
 2. In Render, create a **Blueprint** from the repository. It reads `render.yaml`; choose the paid plan required for the persistent disk.
 3. In the Render service's environment settings, set a strong, unique ASCII `CLIENT_ACCESS_PASSWORD`. Add `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID` there if you want alerts. Keep `PAPER_MODE=true`.
 4. Copy the Render service URL. If it differs from `https://arbitagebot-worker.onrender.com`, change the destination in `vercel.json` to your actual worker URL, then commit and push.
-5. In Vercel, import the same GitHub repository. The included `vercel.json` builds `static/` into `dist/` and proxies `/api/*` to Render. GitHub pushes then trigger redeployments.
+5. In Vercel, import the same GitHub repository. The included `vercel.json` serves `static/` directly without a build script and proxies `/api/*` to Render. GitHub pushes then trigger redeployments.
 6. Give the client the Vercel URL and the worker password through separate channels. The dashboard prompts for the password when it first calls the API. Anyone with the password can control the paper monitor and change its settings.
 
 The worker's `/api/health` endpoint is public for the host's health check; other API routes require the password. Test the HTTPS URL and verify the health check before sharing. The monitor starts stopped; start it from the dashboard. No VPS or hosted service is provisioned automatically by these files.
